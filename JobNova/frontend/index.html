@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobNova AI — Your Future, Your Career, Your Success.</title>
+    <meta
+      name="description"
+      content="JobNova AI is an intelligent job application helper chatbot for students, fresh graduates, and job seekers."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%230F172A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 6l2.4 6.6L25 15l-6.6 2.4L16 24l-2.4-6.6L7 15l6.6-2.4L16 6z' fill='%23FFFFFF'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-header">
+          <a href="/" class="brand-link" id="brandHomeLink">
+            <span class="brand-logo-wrap" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="jobnovaLogoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2563EB" />
+                    <stop offset="100%" stop-color="#1E3A8A" />
+                  </linearGradient>
+                </defs>
+                <rect width="32" height="32" rx="8" fill="url(#jobnovaLogoGrad)" />
+                <path
+                  d="M16 6.5L18.3 12.7L24.5 15L18.3 17.3L16 23.5L13.7 17.3L7.5 15L13.7 12.7L16 6.5Z"
+                  fill="#FFFFFF"
+                />
+              </svg>
+            </span>
+            <span class="brand-text-group">
+              <span class="brand-name">JobNova AI</span>
+            </span>
+          </a>
+          <button
+            type="button"
+            class="mobile-close-btn"
+            id="mobileCloseBtn"
+            aria-label="Close navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-action">
+          <button type="button" class="btn-primary btn-full" id="newChatBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+            </svg>
+            <span>New Chat</span>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Workspace modules">
+          <button type="button" class="nav-item active" data-view="chat">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>AI Chat Assistant</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="resume-builder">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Resume Builder</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="resume-analyzer">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M14 2v6h6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="11.5" cy="14.5" r="2.5" />
+              <path d="M13.5 16.5L16 19" stroke-linecap="round" />
+            </svg>
+            <span>Resume Analyzer</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="cover-letter">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Cover Letter Generator</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="jd-analyzer">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12 12v4M10 14h4" stroke-linecap="round" />
+            </svg>
+            <span>Job Description Analyzer</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="interview-prep">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Interview Preparation</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="career-guidance">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" stroke-linejoin="round" />
+            </svg>
+            <span>Career Guidance</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="history">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 3v5h5M12 7v5l4 2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Chat History</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="profile">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Profile &amp; Account</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="settings">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sessions-section">
+          <div class="section-label-row">
+            <h2 class="section-label">Recent Chats</h2>
+            <span class="session-count tabular-nums" id="sessionCount">0</span>
+          </div>
+          <label for="sidebarSearchInput" class="sr-only">Search recent conversations</label>
+          <input
+            type="search"
+            id="sidebarSearchInput"
+            class="sidebar-search-input"
+            placeholder="Search chats..."
+          />
+          <ul class="sessions-list" id="sessionsList">
+            <li class="sessions-empty">No saved sessions yet.</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-user-card">
+          <button type="button" class="sidebar-user-profile-btn" id="sidebarProfileBtn" title="Open profile &amp; security settings">
+            <span class="sidebar-user-avatar" id="sidebarUserAvatar">JN</span>
+            <span class="sidebar-user-meta">
+              <span class="sidebar-user-name" id="sidebarUserName">Guest</span>
+              <span class="sidebar-user-email" id="sidebarUserEmail">Sign in to sync data</span>
+            </span>
+          </button>
+          <button type="button" class="btn-secondary btn-compact" id="sidebarLogoutBtn" aria-label="Sign out">
+            Sign Out
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="health-row">
+            <span class="health-label">Server</span>
+            <span class="health-value" id="healthBackend">Checking</span>
+          </div>
+          <div class="health-row">
+            <span class="health-label">Database</span>
+            <span class="health-value" id="healthDb">SQLite</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Open navigation menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="breadcrumb">
+              <span>JobNova AI</span>
+              <span class="sep" aria-hidden="true">/</span>
+              <span class="current" id="activeViewLabel">AI Chat Assistant</span>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="btn-secondary" id="dashboardHomeBtn">
+              Welcome Dashboard
+            </button>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <!-- Primary Chat & Welcome Dashboard View -->
+          <section class="view-panel active" id="chatView" aria-label="AI Chat Assistant workspace">
+            <div class="chat-scroll-area" id="chatScrollArea">
+              <!-- Welcome Dashboard -->
+              <div class="welcome-dashboard" id="welcomeDashboard">
+                <div class="hero-banner">
+                  <div class="hero-content">
+                    <p class="hero-tagline">Your Future, Your Career, Your Success.</p>
+                    <h1 class="hero-title">Welcome to JobNova AI!</h1>
+                    <p class="hero-subtitle">
+                      Your intelligent career assistant is here to help you build your professional future.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="quick-actions-header">
+                  <h2 class="section-heading">Career Toolkit Modules</h2>
+                  <p class="section-subcopy">Select a tool to explore its workspace or start a chat below.</p>
+                </div>
+
+                <div class="quick-cards-grid" id="quickCardsGrid">
+                  <button type="button" class="quick-card" data-target-view="resume-builder">
+                    <span class="quick-card-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="quick-card-title">Resume Builder</span>
+                    <span class="quick-card-desc">Create a professional resume with AI assistance.</span>
+                  </button>
+
+                  <button type="button" class="quick-card" data-target-view="resume-analyzer">
+                    <span class="quick-card-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6" />
+                        <circle cx="11.5" cy="14.5" r="2.5" />
+                        <path d="M13.5 16.5L16 19" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="quick-card-title">Resume Analyzer</span>
+                    <span class="quick-card-desc">Review your resume and discover improvement opportunities.</span>
+                  </button>
+
+                  <button type="button" class="quick-card" data-target-view="cover-letter">
+                    <span class="quick-card-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="quick-card-title">Cover Letter Generator</span>
+                    <span class="quick-card-desc">Generate professional job-specific cover letters.</span>
+                  </button>
+
+                  <button type="button" class="quick-card" data-target-view="jd-analyzer">
+                    <span class="quick-card-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="2" y="7" width="20" height="14" rx="2" />
+                        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M12 12v4M10 14h4" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="quick-card-title">Job Description Analyzer</span>
+                    <span class="quick-card-desc">Understand job requirements and identify important skills.</span>
+                  </button>
+
+                  <button type="button" class="quick-card" data-target-view="interview-prep">
+                    <span class="quick-card-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="quick-card-title">Interview Preparation</span>
+                    <span class="quick-card-desc">Practice interview questions and improve your answers.</span>
+                  </button>
+
+                  <button type="button" class="quick-card" data-target-view="career-guidance">
+                    <span class="quick-card-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <circle cx="12" cy="12" r="10" />
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="quick-card-title">Career Guidance</span>
+                    <span class="quick-card-desc">Explore career paths and professional development opportunities.</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Active Chat Thread Area -->
+              <div class="thread-panel hidden" id="threadPanel">
+                <div class="thread-header">
+                  <div>
+                    <h2 class="thread-title" id="threadTitle">Application Session</h2>
+                    <span class="thread-meta tabular-nums" id="threadMeta">Saved locally in SQLite</span>
+                  </div>
+                  <div class="thread-actions">
+                    <button type="button" class="btn-secondary btn-compact" id="clearChatBtn">
+                      Clear
+                    </button>
+                    <button type="button" class="btn-danger-outline btn-compact" id="deleteChatBtn">
+                      Delete
+                    </button>
+                    <button type="button" class="btn-secondary btn-compact" id="backToDashboardBtn">
+                      Overview
+                    </button>
+                  </div>
+                </div>
+
+                <div class="loading-indicator hidden" id="threadLoadingIndicator" role="status" aria-live="polite">
+                  <span class="loading-spinner" aria-hidden="true"></span>
+                  <span>Loading conversation messages...</span>
+                </div>
+
+                <div class="messages-list" id="messagesList" aria-live="polite"></div>
+
+                <!-- Typing Indicator (visible while awaiting response) -->
+                <div class="typing-indicator hidden" id="typingIndicator" aria-label="JobNova AI is processing">
+                  <div class="avatar-assistant" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+                      <path d="M16 6.5L18.3 12.7L24.5 15L18.3 17.3L16 23.5L13.7 17.3L7.5 15L13.7 12.7L16 6.5Z" fill="#FFFFFF" />
+                    </svg>
+                  </div>
+                  <div class="typing-bubble">
+                    <span class="typing-text">JobNova AI is thinking</span>
+                    <span class="typing-dots" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Composer -->
+            <form class="composer-bar" id="chatForm" novalidate>
+              <div class="composer-wrapper">
+                <div class="error-banner hidden" id="chatErrorBanner" role="alert">
+                  <span class="error-banner-text" id="chatErrorText"></span>
+                  <div class="error-banner-actions">
+                    <button type="button" class="btn-secondary btn-compact hidden" id="chatRetryBtn">
+                      Retry
+                    </button>
+                    <button type="button" class="error-dismiss-btn" id="chatErrorDismissBtn" aria-label="Dismiss notification">
+                      Dismiss
+                    </button>
+                  </div>
+                </div>
+
+                <div class="attachment-preview hidden" id="attachmentPreview">
+                  <span class="attachment-name" id="attachmentName"></span>
+                  <button type="button" class="attachment-remove" id="removeAttachmentBtn" aria-label="Remove attachment">
+                    Remove
+                  </button>
+                </div>
+
+                <div class="composer-inner">
+                  <input
+                    type="file"
+                    id="fileAttachmentInput"
+                    class="sr-only"
+                    accept=".pdf,.docx,.txt"
+                  />
+                  <button
+                    type="button"
+                    class="btn-icon"
+                    id="attachBtn"
+                    aria-label="Attach PDF, DOCX, or TXT document"
+                    title="Attach PDF, DOCX, or TXT document (max 5 MB)"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <label for="messageInput" class="sr-only">Message JobNova AI</label>
+                  <textarea
+                    id="messageInput"
+                    rows="1"
+                    placeholder="Ask JobNova AI about resumes, cover letters, job descriptions, or interviews..."
+                  ></textarea>
+
+                  <button type="submit" class="btn-primary" id="sendBtn">
+                    <span>Send</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                      <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+
+                <p class="composer-note" id="composerNote">
+                  JobNova AI generates context-aware career guidance from your current conversation. Supported attachments (PDF, DOCX, TXT up to 5 MB) are saved as references; paste text excerpts in chat for specific feedback.
+                </p>
+              </div>
+            </form>
+          </section>
+
+          <!-- Module Preview Panel (shared across the 6 career modules) -->
+          <section class="view-panel" id="moduleView" aria-label="Career module preview">
+            <div class="page-container">
+              <div class="module-card">
+                <div class="module-header">
+                  <div class="module-icon-box" id="moduleIconBox" aria-hidden="true"></div>
+                  <div>
+                    <p class="module-eyebrow" id="moduleStageNote">Upcoming Feature Module</p>
+                    <h1 class="page-title" id="moduleTitle">Module</h1>
+                    <p class="page-subtitle" id="moduleSubtitle"></p>
+                  </div>
+                </div>
+
+                <div class="module-divider"></div>
+
+                <div class="module-details">
+                  <h2 class="module-section-title">Planned Capabilities</h2>
+                  <ul class="module-capabilities" id="moduleCapabilities"></ul>
+                </div>
+
+                <div class="module-notice">
+                  <strong>Module Guidance:</strong>
+                  <span id="moduleNoticeText">
+                    Dedicated interactive workflows will expand in upcoming stages. Click below to start a tailored career conversation with JobNova AI right now.
+                  </span>
+                </div>
+
+                <div class="module-actions">
+                  <button type="button" class="btn-primary" id="moduleToChatBtn">
+                    Draft Prompt in AI Chat Assistant
+                  </button>
+                  <button type="button" class="btn-secondary" id="moduleBackBtn">
+                    Back to Dashboard
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dedicated Stage 5 Resume Builder Workspace -->
+          <section class="view-panel" id="resumeBuilderView" aria-label="AI Resume Builder workspace">
+            <div class="rb-shell">
+              <header class="rb-topbar">
+                <div>
+                  <h1 class="page-title">Resume Builder</h1>
+                  <p class="page-subtitle">
+                    Create, refine with Gemini AI, preview across templates, and export an ATS-ready multi-page PDF.
+                  </p>
+                </div>
+
+                <div class="rb-toolbar">
+                  <div class="rb-saved-group">
+                    <label for="rbSavedSelect" class="sr-only">Saved Resumes</label>
+                    <select id="rbSavedSelect" class="rb-select">
+                      <option value="">Unsaved Draft</option>
+                    </select>
+                    <button type="button" class="btn-secondary btn-compact" id="rbNewBtn">New</button>
+                    <button type="button" class="btn-secondary btn-compact" id="rbSaveBtn">Save Resume</button>
+                    <button type="button" class="btn-danger-outline btn-compact hidden" id="rbDeleteBtn">Delete</button>
+                  </div>
+
+                  <div class="rb-action-group">
+                    <button type="button" class="btn-primary btn-compact" id="rbGenerateBtn">
+                      Generate AI Resume
+                    </button>
+                    <button type="button" class="btn-secondary btn-compact" id="rbDownloadPdfBtn">
+                      Download PDF
+                    </button>
+                  </div>
+                </div>
+              </header>
+
+              <div class="rb-banner hidden" id="rbStatusBanner" role="status" aria-live="polite">
+                <span id="rbStatusText"></span>
+                <button type="button" class="error-dismiss-btn" id="rbBannerDismissBtn">Dismiss</button>
+              </div>
+
+              <div class="rb-workspace-grid">
+                <!-- Left Pane: Structured Form Editor -->
+                <div class="rb-editor-pane">
+                  <div class="rb-card">
+                    <h2 class="rb-card-title">Resume Setup</h2>
+                    <div class="rb-field-grid">
+                      <div class="rb-field">
+                        <label for="rbTitleInput">Resume Title</label>
+                        <input type="text" id="rbTitleInput" placeholder="e.g., Priya Nair — Software Engineer" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="rbTypeSelect">Resume Type</label>
+                        <select id="rbTypeSelect">
+                          <option value="fresher">Fresher Resume</option>
+                          <option value="student">Student Resume</option>
+                          <option value="experienced">Experienced Professional Resume</option>
+                          <option value="internship">Internship Resume</option>
+                          <option value="technical">Technical Resume</option>
+                        </select>
+                      </div>
+                      <div class="rb-field">
+                        <label for="rbTemplateSelect">Resume Template</label>
+                        <select id="rbTemplateSelect">
+                          <option value="modern-professional">Modern Professional</option>
+                          <option value="minimal-clean">Minimal Clean</option>
+                          <option value="technical-resume">Technical Resume</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rb-card">
+                    <div class="rb-card-head">
+                      <h2 class="rb-card-title">Personal Information</h2>
+                      <span class="rb-hint-tag">Only Full Name &amp; Email are required</span>
+                    </div>
+                    <div class="rb-field-grid two-col">
+                      <div class="rb-field">
+                        <label for="rbFullNameInput">Full Name *</label>
+                        <input type="text" id="rbFullNameInput" required placeholder="e.g., Aarav Sharma" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="rbEmailInput">Email Address *</label>
+                        <input type="email" id="rbEmailInput" required placeholder="aarav.sharma@example.com" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="rbPhoneInput">Phone Number</label>
+                        <input type="tel" id="rbPhoneInput" placeholder="+91 98765 43210" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="rbLocationInput">City &amp; Location</label>
+                        <input type="text" id="rbLocationInput" placeholder="Bengaluru, India" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="rbLinkedinInput">LinkedIn Profile</label>
+                        <input type="url" id="rbLinkedinInput" placeholder="https://linkedin.com/in/username" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="rbGithubInput">GitHub Profile</label>
+                        <input type="url" id="rbGithubInput" placeholder="https://github.com/username" />
+                      </div>
+                      <div class="rb-field full-span">
+                        <label for="rbPortfolioInput">Portfolio Website</label>
+                        <input type="url" id="rbPortfolioInput" placeholder="https://yourportfolio.dev" />
+                      </div>
+                      <div class="rb-field full-span">
+                        <div class="rb-label-row">
+                          <label for="rbObjectiveInput">Career Objective</label>
+                          <button type="button" class="rb-inline-action" id="rbRegenObjectiveBtn">
+                            Refine with AI
+                          </button>
+                        </div>
+                        <textarea
+                          id="rbObjectiveInput"
+                          rows="3"
+                          placeholder="Briefly state your career goal, strengths, or target role..."
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rb-card">
+                    <div class="rb-card-head">
+                      <h2 class="rb-card-title">Education</h2>
+                      <button type="button" class="btn-secondary btn-compact" id="rbAddEducationBtn">+ Add Education</button>
+                    </div>
+                    <div id="rbEducationList" class="rb-repeater-list"></div>
+                  </div>
+
+                  <div class="rb-card">
+                    <div class="rb-card-head">
+                      <h2 class="rb-card-title">Skills</h2>
+                      <button type="button" class="rb-inline-action" id="rbRegenSkillsBtn">Highlight with AI</button>
+                    </div>
+                    <div id="rbSkillsContainer" class="rb-skills-grid"></div>
+                  </div>
+
+                  <div class="rb-card">
+                    <div class="rb-card-head">
+                      <h2 class="rb-card-title">Projects</h2>
+                      <div class="rb-card-actions">
+                        <button type="button" class="rb-inline-action" id="rbRegenProjectsBtn">Polish with AI</button>
+                        <button type="button" class="btn-secondary btn-compact" id="rbAddProjectBtn">+ Add Project</button>
+                      </div>
+                    </div>
+                    <div id="rbProjectsList" class="rb-repeater-list"></div>
+                  </div>
+
+                  <div class="rb-card">
+                    <div class="rb-card-head">
+                      <div>
+                        <h2 class="rb-card-title">Work Experience &amp; Internships</h2>
+                        <p class="rb-section-note">Optional for freshers and students — add internships or roles if applicable.</p>
+                      </div>
+                      <div class="rb-card-actions">
+                        <button type="button" class="rb-inline-action" id="rbRegenExperienceBtn">Polish with AI</button>
+                        <button type="button" class="btn-secondary btn-compact" id="rbAddExperienceBtn">+ Add Role</button>
+                      </div>
+                    </div>
+                    <div id="rbExperienceList" class="rb-repeater-list"></div>
+                  </div>
+
+                  <div class="rb-card">
+                    <div class="rb-card-head">
+                      <h2 class="rb-card-title">Certifications</h2>
+                      <button type="button" class="btn-secondary btn-compact" id="rbAddCertBtn">+ Add Certification</button>
+                    </div>
+                    <div id="rbCertificationsList" class="rb-repeater-list"></div>
+                  </div>
+
+                  <div class="rb-card">
+                    <div class="rb-card-head">
+                      <h2 class="rb-card-title">Achievements</h2>
+                      <button type="button" class="btn-secondary btn-compact" id="rbAddAchievementBtn">+ Add Achievement</button>
+                    </div>
+                    <div id="rbAchievementsList" class="rb-repeater-list"></div>
+                  </div>
+                </div>
+
+                <!-- Right Pane: Live Resume Preview -->
+                <div class="rb-preview-pane">
+                  <div class="rb-preview-bar">
+                    <div class="rb-preview-meta">
+                      <span class="rb-preview-badge" id="rbPreviewModeBadge">Live Draft Preview</span>
+                      <button type="button" class="rb-inline-action hidden" id="rbResetGeneratedBtn">
+                        Show Raw Draft
+                      </button>
+                    </div>
+                    <div class="rb-template-pills" role="group" aria-label="Switch resume template">
+                      <button type="button" class="rb-tpl-btn active" data-rb-template="modern-professional">Modern</button>
+                      <button type="button" class="rb-tpl-btn" data-rb-template="minimal-clean">Minimal</button>
+                      <button type="button" class="rb-tpl-btn" data-rb-template="technical-resume">Technical</button>
+                    </div>
+                  </div>
+
+                  <div class="rb-ai-notes hidden" id="rbAiNotesBox">
+                    <strong>AI Review Notes:</strong>
+                    <ul id="rbAiNotesList"></ul>
+                  </div>
+
+                  <div class="rb-paper-viewport">
+                    <article class="rb-paper template-modern-professional" id="rbPreviewSheet" aria-label="Live resume preview"></article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dedicated Stage 6 AI Resume Analyzer Workspace -->
+          <section class="view-panel" id="resumeAnalyzerView" aria-label="AI Resume Analyzer workspace">
+            <div class="ra-shell">
+              <header class="rb-topbar">
+                <div>
+                  <h1 class="page-title">AI Resume Analyzer</h1>
+                  <p class="page-subtitle">
+                    Upload a PDF or DOCX resume for structured section review, grammar polish, skill highlights, and actionable guidance.
+                  </p>
+                </div>
+
+                <div class="rb-toolbar">
+                  <div class="rb-saved-group">
+                    <label for="raSavedSelect" class="sr-only">Session Analyses</label>
+                    <select id="raSavedSelect" class="rb-select">
+                      <option value="">No analyses in this session</option>
+                    </select>
+                    <button type="button" class="btn-danger-outline btn-compact hidden" id="raDeleteBtn">
+                      Delete Document
+                    </button>
+                  </div>
+                </div>
+              </header>
+
+              <div class="rb-banner hidden" id="raStatusBanner" role="status" aria-live="polite">
+                <span id="raStatusText"></span>
+                <button type="button" class="error-dismiss-btn" id="raBannerDismissBtn">Dismiss</button>
+              </div>
+
+              <div class="ra-upload-card">
+                <div
+                  class="ra-dropzone"
+                  id="raDropzone"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Upload PDF or DOCX resume file"
+                >
+                  <input type="file" id="raFileInput" class="sr-only" accept=".pdf,.docx" />
+                  <div class="ra-dropzone-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" stroke-linejoin="round" />
+                      <polyline points="17 8 12 3 7 8" stroke-linecap="round" stroke-linejoin="round" />
+                      <line x1="12" y1="3" x2="12" y2="15" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <p class="ra-dropzone-title">Drag &amp; drop your resume here, or browse</p>
+                  <p class="ra-dropzone-hint">
+                    Supported formats: PDF (.pdf) and Word (.docx) · Max size: 5 MB · Personal contact identifiers are masked before AI review
+                  </p>
+                  <button type="button" class="btn-secondary btn-compact" id="raBrowseBtn">
+                    Choose PDF or DOCX
+                  </button>
+                </div>
+
+                <div class="ra-selected-file hidden" id="raSelectedFileBox">
+                  <div>
+                    <strong id="raSelectedFileName"></strong>
+                    <span id="raSelectedFileMeta" class="ra-selected-meta"></span>
+                  </div>
+                  <button type="button" class="btn-secondary btn-compact" id="raClearFileBtn">Remove</button>
+                </div>
+
+                <div class="ra-controls-row">
+                  <div class="rb-field ra-role-field">
+                    <label for="raTargetRoleInput">Target Role Focus (Optional)</label>
+                    <input
+                      type="text"
+                      id="raTargetRoleInput"
+                      placeholder="e.g., Junior Backend Developer, Data Analyst Intern"
+                    />
+                  </div>
+                  <button type="button" class="btn-primary" id="raAnalyzeBtn" disabled>
+                    Analyze Resume
+                  </button>
+                </div>
+              </div>
+
+              <div class="loading-indicator hidden" id="raLoadingBox" role="status" aria-live="polite">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <span>Extracting text, masking personal identifiers, and running AI section analysis...</span>
+              </div>
+
+              <div class="ra-empty-state" id="raEmptyState">
+                <h2 class="ra-empty-title">Transparent, Section-by-Section Resume Review</h2>
+                <p class="ra-empty-copy">
+                  Upload your PDF or DOCX resume above to inspect Contact completeness, Education, Skills, Projects, Experience, Grammar &amp; Wording, Unclear Descriptions, and prioritized improvements.
+                </p>
+              </div>
+
+              <div class="ra-report-root hidden" id="raReportRoot">
+                <div class="ra-overview-card">
+                  <div class="ra-overview-head">
+                    <div>
+                      <p class="ra-file-meta-line" id="raFileMetaLine"></p>
+                      <h2 class="ra-overview-title">Resume Overview</h2>
+                    </div>
+                    <span class="ra-readiness-pill" id="raReadinessBadge">Developing</span>
+                  </div>
+
+                  <p class="ra-disclaimer-box" id="raDisclaimerText"></p>
+                  <p class="ra-overview-summary" id="raOverviewSummary"></p>
+                  <p class="ra-word-count-note" id="raWordCountNote"></p>
+
+                  <div class="ra-strengths-block">
+                    <h3 class="ra-subheading">Key Strengths Observed</h3>
+                    <ul class="ra-bullet-list" id="raStrengthsList"></ul>
+                  </div>
+                </div>
+
+                <div class="rb-card">
+                  <h2 class="rb-card-title">Section Completeness &amp; Missing Elements</h2>
+                  <div class="ra-sections-grid" id="raSectionsGrid"></div>
+                  <div class="ra-missing-callout">
+                    <h3 class="ra-subheading">Missing or Incomplete Sections</h3>
+                    <ul class="ra-bullet-list" id="raMissingList"></ul>
+                  </div>
+                </div>
+
+                <div class="ra-reviews-grid">
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Contact Information Review</h2>
+                    <div class="ra-signals-row" id="raContactSignalsRow"></div>
+                    <div class="ra-review-body" id="raContactReviewBody"></div>
+                  </article>
+
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Education Review</h2>
+                    <div class="ra-review-body" id="raEducationReviewBody"></div>
+                  </article>
+
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Skills Review &amp; Highlights</h2>
+                    <div class="ra-review-body" id="raSkillsReviewBody"></div>
+                  </article>
+
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Project Review</h2>
+                    <div class="ra-review-body" id="raProjectReviewBody"></div>
+                  </article>
+
+                  <article class="rb-card ra-full-span">
+                    <h2 class="rb-card-title">Experience Review</h2>
+                    <div class="ra-review-body" id="raExperienceReviewBody"></div>
+                  </article>
+                </div>
+
+                <div class="ra-reviews-grid">
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Grammar &amp; Professional Wording</h2>
+                    <div class="ra-cards-stack" id="raGrammarList"></div>
+                  </article>
+
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Unclear Descriptions</h2>
+                    <div class="ra-cards-stack" id="raUnclearList"></div>
+                  </article>
+                </div>
+
+                <div class="rb-card">
+                  <h2 class="rb-card-title">Improvement Suggestions &amp; Actionable Checklist</h2>
+                  <div class="ra-suggestions-list" id="raSuggestionsList"></div>
+                  <div class="ra-checklist-wrap">
+                    <h3 class="ra-subheading">Next-Step Checklist</h3>
+                    <ol class="ra-checklist" id="raChecklist"></ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dedicated Stage 7 AI Cover Letter Generator Workspace -->
+          <section class="view-panel" id="coverLetterView" aria-label="AI Cover Letter Generator workspace">
+            <div class="rb-shell">
+              <header class="rb-topbar">
+                <div>
+                  <h1 class="page-title">Cover Letter Generator</h1>
+                  <p class="page-subtitle">
+                    Craft a tailored, factual business cover letter aligned to a target job description — edit freely, copy, and export as PDF.
+                  </p>
+                </div>
+
+                <div class="rb-toolbar">
+                  <div class="rb-saved-group">
+                    <label for="clSavedSelect" class="sr-only">Saved Cover Letters</label>
+                    <select id="clSavedSelect" class="rb-select">
+                      <option value="">Unsaved Draft</option>
+                    </select>
+                    <button type="button" class="btn-secondary btn-compact" id="clNewBtn">New</button>
+                    <button type="button" class="btn-secondary btn-compact" id="clSaveBtn">Save Letter</button>
+                    <button type="button" class="btn-danger-outline btn-compact hidden" id="clDeleteBtn">Delete</button>
+                  </div>
+
+                  <div class="rb-action-group">
+                    <button type="button" class="btn-primary btn-compact" id="clGenerateBtn">
+                      Generate Cover Letter
+                    </button>
+                    <button type="button" class="btn-secondary btn-compact" id="clCopyBtn" disabled>
+                      Copy Content
+                    </button>
+                    <button type="button" class="btn-secondary btn-compact" id="clDownloadPdfBtn" disabled>
+                      Download PDF
+                    </button>
+                  </div>
+                </div>
+              </header>
+
+              <div class="rb-banner hidden" id="clStatusBanner" role="status" aria-live="polite">
+                <span id="clStatusText"></span>
+                <button type="button" class="error-dismiss-btn" id="clBannerDismissBtn">Dismiss</button>
+              </div>
+
+              <div class="loading-indicator hidden" id="clLoadingBox" role="status" aria-live="polite">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <span>Analyzing job requirements and drafting your cover letter without fabricating details...</span>
+              </div>
+
+              <div class="rb-workspace-grid">
+                <!-- Left Pane: Applicant Inputs & Editable Letter -->
+                <div class="rb-editor-pane">
+                  <section class="rb-card">
+                    <div class="rb-card-head">
+                      <h2 class="rb-card-title">Applicant &amp; Target Role</h2>
+                      <span class="rb-hint-tag">Fields marked * are required</span>
+                    </div>
+
+                    <div class="rb-field-grid two-col">
+                      <div class="rb-field">
+                        <label for="clApplicantName">Applicant Name *</label>
+                        <input type="text" id="clApplicantName" placeholder="e.g., Priya Nair" required />
+                      </div>
+                      <div class="rb-field">
+                        <label for="clJobPosition">Job Position *</label>
+                        <input type="text" id="clJobPosition" placeholder="e.g., Junior Software Engineer" required />
+                      </div>
+                      <div class="rb-field">
+                        <label for="clCompanyName">Company Name *</label>
+                        <input type="text" id="clCompanyName" placeholder="e.g., Northstar Systems" required />
+                      </div>
+                      <div class="rb-field">
+                        <label for="clRecipientName">Recipient / Hiring Manager</label>
+                        <input type="text" id="clRecipientName" value="Hiring Manager" placeholder="Hiring Manager or Name" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="clApplicantEmail">Email (Optional)</label>
+                        <input type="email" id="clApplicantEmail" placeholder="priya@example.com" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="clApplicantPhone">Phone (Optional)</label>
+                        <input type="tel" id="clApplicantPhone" placeholder="+1 (555) 234-5678" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="clApplicantLocation">Location (Optional)</label>
+                        <input type="text" id="clApplicantLocation" placeholder="Boston, MA" />
+                      </div>
+                      <div class="rb-field">
+                        <label for="clTone">Writing Tone</label>
+                        <select id="clTone">
+                          <option value="formal">Formal &amp; Classic</option>
+                          <option value="confident">Confident &amp; Achievement-Focused</option>
+                          <option value="concise">Concise &amp; Direct</option>
+                        </select>
+                      </div>
+                      <div class="rb-field full-span">
+                        <label for="clTitle">Saved Draft Title (Optional)</label>
+                        <input type="text" id="clTitle" placeholder="Defaults to Position — Company" />
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="rb-card">
+                    <div class="rb-card-head">
+                      <h2 class="rb-card-title">Job Description *</h2>
+                      <span class="rb-hint-tag">Used directly to align requirements</span>
+                    </div>
+                    <div class="rb-field">
+                      <label for="clJobDescription" class="sr-only">Job Description</label>
+                      <textarea
+                        id="clJobDescription"
+                        rows="5"
+                        placeholder="Paste the job responsibilities, required skills, and qualifications here..."
+                      ></textarea>
+                    </div>
+                  </section>
+
+                  <section class="rb-card">
+                    <div class="rb-card-head">
+                      <h2 class="rb-card-title">Your Background</h2>
+                      <span class="rb-hint-tag">Only provided facts are used</span>
+                    </div>
+
+                    <div class="cl-bg-stack">
+                      <div class="rb-field">
+                        <label for="clEducation">Educational Background</label>
+                        <textarea
+                          id="clEducation"
+                          rows="2"
+                          placeholder="e.g., B.S. in Computer Science, State University (2025) — Relevant coursework: Algorithms, Databases"
+                        ></textarea>
+                      </div>
+                      <div class="rb-field">
+                        <label for="clSkills">Skills</label>
+                        <textarea
+                          id="clSkills"
+                          rows="2"
+                          placeholder="e.g., Python, Flask, SQL, JavaScript, REST APIs, Git"
+                        ></textarea>
+                      </div>
+                      <div class="rb-field">
+                        <label for="clProjects">Relevant Projects</label>
+                        <textarea
+                          id="clProjects"
+                          rows="3"
+                          placeholder="e.g., Campus Scheduler Web App — built REST endpoints and SQLite persistence supporting 300+ student schedules"
+                        ></textarea>
+                      </div>
+                      <div class="rb-field">
+                        <label for="clExperience">Experience (If Applicable)</label>
+                        <textarea
+                          id="clExperience"
+                          rows="3"
+                          placeholder="Leave blank if you are a fresher/student with no prior formal work experience."
+                        ></textarea>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="rb-card">
+                    <div class="rb-card-head">
+                      <div>
+                        <h2 class="rb-card-title">Edit Cover Letter Text</h2>
+                        <p class="rb-section-note">Any edits here update the formatted preview &amp; PDF immediately.</p>
+                      </div>
+                      <span class="rb-hint-tag tabular-nums" id="clWordCountLabel">0 words</span>
+                    </div>
+
+                    <div class="cl-highlights-box hidden" id="clHighlightsBox">
+                      <span class="cl-highlights-label">Matched Job Requirements:</span>
+                      <div class="cl-highlights-list" id="clHighlightsList"></div>
+                    </div>
+
+                    <div class="rb-field">
+                      <label for="clLetterEditor" class="sr-only">Editable cover letter text</label>
+                      <textarea
+                        id="clLetterEditor"
+                        class="cl-editor-textarea"
+                        rows="14"
+                        placeholder="Click Generate Cover Letter above or write/edit your business letter here..."
+                      ></textarea>
+                    </div>
+                  </section>
+                </div>
+
+                <!-- Right Pane: Live Formatted Business Letter Sheet -->
+                <div class="rb-preview-pane">
+                  <div class="rb-preview-bar">
+                    <div class="rb-preview-meta">
+                      <span class="rb-preview-badge">Live Formatted Business Letter</span>
+                    </div>
+                    <span class="rb-hint-tag">ATS-clean 1-page layout</span>
+                  </div>
+
+                  <div class="rb-paper-viewport">
+                    <article
+                      class="cl-paper"
+                      id="clPreviewSheet"
+                      aria-label="Live cover letter preview"
+                    ></article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dedicated Stage 8 AI Job Description Analyzer Workspace -->
+          <section class="view-panel" id="jdAnalyzerView" aria-label="AI Job Description Analyzer workspace">
+            <div class="ra-shell">
+              <header class="rb-topbar">
+                <div>
+                  <h1 class="page-title">Job Description Analyzer</h1>
+                  <p class="page-subtitle">
+                    Paste a job posting to break down qualifications, skills, terms, keywords, and optionally compare it with your resume.
+                  </p>
+                </div>
+
+                <div class="rb-toolbar">
+                  <div class="rb-saved-group">
+                    <label for="jdSavedSelect" class="sr-only">Saved JD Analyses</label>
+                    <select id="jdSavedSelect" class="rb-select">
+                      <option value="">No saved JD analyses yet</option>
+                    </select>
+                    <button type="button" class="btn-secondary btn-compact" id="jdNewBtn">New</button>
+                    <button type="button" class="btn-danger-outline btn-compact hidden" id="jdDeleteBtn">Delete</button>
+                  </div>
+                </div>
+              </header>
+
+              <div class="rb-banner hidden" id="jdStatusBanner" role="status" aria-live="polite">
+                <span id="jdStatusText"></span>
+                <button type="button" class="error-dismiss-btn" id="jdBannerDismissBtn">Dismiss</button>
+              </div>
+
+              <div class="ra-upload-card">
+                <div class="rb-field">
+                  <div class="rb-label-row">
+                    <label for="jdInputText">Paste Job Description *</label>
+                    <span class="rb-hint-tag">Minimum 25 characters</span>
+                  </div>
+                  <textarea
+                    id="jdInputText"
+                    rows="7"
+                    placeholder="Paste the full job description including role title, company overview, qualifications, skills, responsibilities, and how to apply..."
+                  ></textarea>
+                </div>
+
+                <div class="jd-resume-row">
+                  <input type="file" id="jdResumeInput" class="sr-only" accept=".pdf,.docx" />
+                  <div class="jd-resume-copy">
+                    <strong>Compare With Your Resume (Optional)</strong>
+                    <span class="ra-muted-note">
+                      Upload a PDF or DOCX resume (max 5 MB) to highlight skills you already demonstrate, missing skills, and learning areas.
+                    </span>
+                  </div>
+                  <button type="button" class="btn-secondary btn-compact" id="jdBrowseResumeBtn">
+                    Attach Resume (PDF/DOCX)
+                  </button>
+                </div>
+
+                <div class="ra-selected-file hidden" id="jdSelectedResumeBox">
+                  <div>
+                    <strong id="jdSelectedResumeName"></strong>
+                    <span id="jdSelectedResumeMeta" class="ra-selected-meta"></span>
+                  </div>
+                  <button type="button" class="btn-secondary btn-compact" id="jdClearResumeBtn">Remove</button>
+                </div>
+
+                <div class="ra-controls-row">
+                  <button type="button" class="btn-primary" id="jdAnalyzeBtn">
+                    Analyze Job Description
+                  </button>
+                </div>
+              </div>
+
+              <div class="loading-indicator hidden" id="jdLoadingBox" role="status" aria-live="polite">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <span>Extracting role requirements, explaining technical terms, and comparing skills...</span>
+              </div>
+
+              <div class="ra-empty-state" id="jdEmptyState">
+                <h2 class="ra-empty-title">Decode Any Job Posting in Seconds</h2>
+                <p class="ra-empty-copy">
+                  Paste a job description above to inspect job title, company details, qualifications, technical and soft skills, responsibilities, experience rules, keywords, application steps, and plain-English jargon explanations.
+                </p>
+              </div>
+
+              <div class="ra-report-root hidden" id="jdReportRoot">
+                <div class="ra-overview-card">
+                  <div class="ra-overview-head">
+                    <div>
+                      <p class="ra-file-meta-line" id="jdMetaLine"></p>
+                      <h2 class="ra-overview-title" id="jdResultTitle">Job Title</h2>
+                    </div>
+                    <span class="ra-readiness-pill tone-neutral" id="jdExpLevelBadge">Level</span>
+                  </div>
+                  <div>
+                    <h3 class="ra-subheading">Company Information Mentioned</h3>
+                    <p class="ra-overview-summary" id="jdCompanyInfo"></p>
+                  </div>
+                </div>
+
+                <!-- Resume Comparison & Learning Areas -->
+                <div class="rb-card">
+                  <h2 class="rb-card-title">Resume Match &amp; Learning Suggestions</h2>
+                  <p class="ra-overview-summary jd-summary-gap" id="jdMatchSummary"></p>
+
+                  <div class="ra-reviews-grid jd-comp-grid hidden" id="jdComparisonGrid">
+                    <div class="jd-subpanel">
+                      <h3 class="ra-subheading">Skills You Already Demonstrate</h3>
+                      <div class="ra-skill-tags" id="jdDemonstratedList"></div>
+                    </div>
+                    <div class="jd-subpanel">
+                      <h3 class="ra-subheading">Skills to Develop</h3>
+                      <div class="ra-skill-tags" id="jdDevelopList"></div>
+                    </div>
+                  </div>
+
+                  <div class="jd-learning-wrap">
+                    <h3 class="ra-subheading">Suggested Learning Areas</h3>
+                    <div class="ra-cards-stack" id="jdLearningList"></div>
+                  </div>
+                </div>
+
+                <!-- Skills & Keywords -->
+                <div class="ra-reviews-grid">
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Important / Priority Skills</h2>
+                    <div class="ra-cards-stack" id="jdPrioritySkillsList"></div>
+                  </article>
+
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Technical &amp; Soft Skills</h2>
+                    <div class="jd-subpanel">
+                      <h3 class="ra-sublabel">Technical Skills</h3>
+                      <div class="ra-skill-tags" id="jdTechSkillsList"></div>
+                      <h3 class="ra-sublabel">Soft Skills</h3>
+                      <div class="ra-skill-tags" id="jdSoftSkillsList"></div>
+                      <h3 class="ra-sublabel">Important Keywords</h3>
+                      <div class="ra-skill-tags" id="jdKeywordsList"></div>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Responsibilities, Qualifications, Experience, Application -->
+                <div class="ra-reviews-grid">
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Required Qualifications</h2>
+                    <ul class="ra-bullet-list jd-list-top" id="jdQualificationsList"></ul>
+                  </article>
+
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Key Responsibilities</h2>
+                    <ul class="ra-bullet-list jd-list-top" id="jdResponsibilitiesList"></ul>
+                  </article>
+
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Experience Requirements</h2>
+                    <p class="ra-word-count-note jd-summary-gap" id="jdExpSummary"></p>
+                    <ul class="ra-bullet-list jd-list-top" id="jdExpDetailsList"></ul>
+                  </article>
+
+                  <article class="rb-card">
+                    <h2 class="rb-card-title">Application Requirements</h2>
+                    <ul class="ra-bullet-list jd-list-top" id="jdAppReqList"></ul>
+                  </article>
+                </div>
+
+                <!-- Difficult Job Terms Explained -->
+                <div class="rb-card">
+                  <h2 class="rb-card-title">Difficult Job-Related Terms Explained</h2>
+                  <p class="rb-section-note">Plain-English explanations for acronyms and domain terminology found in this posting.</p>
+                  <div class="ra-cards-stack" id="jdTermsList"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dedicated Stage 9 AI Interview Preparation Workspace -->
+          <section class="view-panel" id="interviewPrepView" aria-label="AI Interview Preparation workspace">
+            <div class="ra-shell">
+              <header class="rb-topbar">
+                <div>
+                  <h1 class="page-title">Interview Preparation</h1>
+                  <p class="page-subtitle">
+                    Generate category-specific interview questions, study sample answers and prep tips, and practice interactive mock interviews with AI feedback.
+                  </p>
+                </div>
+
+                <div class="rb-toolbar">
+                  <div class="rb-saved-group">
+                    <label for="ipSavedSelect" class="sr-only">Saved Interview Sessions</label>
+                    <select id="ipSavedSelect" class="rb-select">
+                      <option value="">No saved sessions yet</option>
+                    </select>
+                    <button type="button" class="btn-secondary btn-compact" id="ipNewBtn">New</button>
+                    <button type="button" class="btn-danger-outline btn-compact hidden" id="ipDeleteBtn">Delete</button>
+                  </div>
+                </div>
+              </header>
+
+              <div class="rb-banner hidden" id="ipStatusBanner" role="status" aria-live="polite">
+                <span id="ipStatusText"></span>
+                <button type="button" class="error-dismiss-btn" id="ipBannerDismissBtn">Dismiss</button>
+              </div>
+
+              <div class="ra-upload-card">
+                <div class="rb-field-grid">
+                  <div class="rb-field">
+                    <label for="ipCategorySelect">Interview Category</label>
+                    <select id="ipCategorySelect">
+                      <option value="hr">HR Interview</option>
+                      <option value="technical">Technical Interview</option>
+                      <option value="fresher">Fresher Interview</option>
+                      <option value="bca">BCA Interview</option>
+                      <option value="software_developer">Software Developer Interview</option>
+                      <option value="data_analyst">Data Analyst Interview</option>
+                    </select>
+                  </div>
+                  <div class="rb-field">
+                    <label for="ipLevelSelect">Candidate Level</label>
+                    <select id="ipLevelSelect">
+                      <option value="fresher">Fresher / Recent Graduate</option>
+                      <option value="student">Student / Campus Placement</option>
+                      <option value="junior">Junior (0–2 Years Experience)</option>
+                      <option value="experienced">Experienced Professional</option>
+                    </select>
+                  </div>
+                  <div class="rb-field">
+                    <label for="ipCountSelect">Questions</label>
+                    <select id="ipCountSelect">
+                      <option value="4">4 Questions</option>
+                      <option value="5" selected>5 Questions</option>
+                      <option value="6">6 Questions</option>
+                    </select>
+                  </div>
+                  <div class="rb-field full-span">
+                    <label for="ipTargetRoleInput">Specific Role or Focus Topics (Optional)</label>
+                    <input
+                      type="text"
+                      id="ipTargetRoleInput"
+                      placeholder="e.g., Backend Python Intern, SQL & Power BI, Java OOPs"
+                    />
+                  </div>
+                </div>
+
+                <div class="ra-controls-row">
+                  <button type="button" class="btn-primary" id="ipGenerateBtn">
+                    Generate Interview Set &amp; Start Mock
+                  </button>
+                </div>
+              </div>
+
+              <div class="loading-indicator hidden" id="ipLoadingBox" role="status" aria-live="polite">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <span>Generating category-tailored interview questions, sample answers, and preparation tips...</span>
+              </div>
+
+              <div class="ra-empty-state" id="ipEmptyState">
+                <h2 class="ra-empty-title">Interactive Mock Interviews &amp; Structured Question Bank</h2>
+                <p class="ra-empty-copy">
+                  Choose an interview category above (HR, Technical, Fresher, BCA, Software Developer, or Data Analyst) to practice answering questions with instant AI coaching, improvement suggestions, and sample answers.
+                </p>
+              </div>
+
+              <div class="ra-report-root hidden" id="ipWorkspaceRoot">
+                <div class="ra-overview-card">
+                  <div class="ra-overview-head">
+                    <div>
+                      <p class="ra-file-meta-line" id="ipSessionMeta"></p>
+                      <h2 class="ra-overview-title" id="ipSessionTitle">Interview Session</h2>
+                    </div>
+
+                    <div class="rb-template-pills" role="tablist" aria-label="Interview workspace mode">
+                      <button type="button" class="rb-tpl-btn active" id="ipModeMockBtn">
+                        Interactive Mock Interview
+                      </button>
+                      <button type="button" class="rb-tpl-btn" id="ipModeBankBtn">
+                        Question Bank &amp; Prep Tips
+                      </button>
+                    </div>
+                  </div>
+                  <p class="ra-disclaimer-box" id="ipDisclaimerText"></p>
+                </div>
+
+                <!-- Interactive Mock Interview Panel -->
+                <div class="ip-mode-panel" id="ipMockPanel">
+                  <div class="rb-card">
+                    <div class="rb-card-head">
+                      <span class="ra-readiness-pill tone-neutral tabular-nums" id="ipQuestionCounter">Question 1 of 5</span>
+                      <div class="ip-badges-row">
+                        <span class="ra-status-badge tone-neutral" id="ipQuestionTypeBadge">Category</span>
+                        <span class="ra-status-badge tone-neutral" id="ipDifficultyBadge">Foundational</span>
+                      </div>
+                    </div>
+
+                    <div class="ip-progress-row" id="ipProgressDots"></div>
+
+                    <h3 class="ip-question-prompt" id="ipCurrentQuestionText"></h3>
+
+                    <div class="ip-mock-actions-top">
+                      <button type="button" class="rb-inline-action" id="ipToggleSampleBtn">
+                        Reveal Sample Answer
+                      </button>
+                    </div>
+
+                    <div class="ip-sample-drawer hidden" id="ipSampleBox">
+                      <h4 class="ra-sublabel">Key Points to Cover</h4>
+                      <ul class="ra-bullet-list" id="ipKeyPointsList"></ul>
+                      <h4 class="ra-sublabel">Sample Answer</h4>
+                      <p class="ip-sample-copy" id="ipSampleAnswerText"></p>
+                    </div>
+
+                    <div class="rb-field ip-answer-field">
+                      <label for="ipAnswerInput">Your Mock Interview Answer</label>
+                      <textarea
+                        id="ipAnswerInput"
+                        rows="6"
+                        placeholder="Type how you would answer this question in an interview (use specific coursework, projects, or STAR examples where appropriate)..."
+                      ></textarea>
+                    </div>
+
+                    <div class="ip-nav-actions">
+                      <div class="ip-nav-pair">
+                        <button type="button" class="btn-secondary btn-compact" id="ipPrevQuestionBtn">Previous</button>
+                        <button type="button" class="btn-secondary btn-compact" id="ipNextQuestionBtn">Next Question</button>
+                      </div>
+                      <button type="button" class="btn-primary" id="ipSubmitAnswerBtn">
+                        Submit Answer for AI Feedback
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="loading-indicator hidden" id="ipEvaluatingBox" role="status" aria-live="polite">
+                    <span class="loading-spinner" aria-hidden="true"></span>
+                    <span>Analyzing your answer for clarity, completeness, and improvement ideas...</span>
+                  </div>
+
+                  <div class="rb-card hidden" id="ipFeedbackCard">
+                    <div class="rb-card-head">
+                      <h3 class="rb-card-title">Mock Interview Feedback</h3>
+                      <span class="ra-readiness-pill" id="ipReadinessBadge">Good Start</span>
+                    </div>
+                    <p class="ra-overview-summary" id="ipOverallAssessment"></p>
+
+                    <div class="ra-reviews-grid ip-feedback-grid">
+                      <div>
+                        <h4 class="ra-sublabel">Strengths in Your Answer</h4>
+                        <ul class="ra-bullet-list" id="ipStrengthsList"></ul>
+                      </div>
+                      <div>
+                        <h4 class="ra-sublabel">Missing Points or Gaps</h4>
+                        <ul class="ra-bullet-list" id="ipGapsList"></ul>
+                      </div>
+                    </div>
+
+                    <div class="ip-feedback-block">
+                      <h4 class="ra-sublabel">Ways to Improve Your Answer</h4>
+                      <ul class="ra-bullet-list" id="ipSuggestionsList"></ul>
+                    </div>
+
+                    <div class="ip-sample-drawer">
+                      <h4 class="ra-sublabel">Suggested Refined Version (Grounded in Your Response)</h4>
+                      <p class="ip-sample-copy" id="ipImprovedAnswerText"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Question Bank & Prep Tips Panel -->
+                <div class="ip-mode-panel hidden" id="ipBankPanel">
+                  <div class="rb-card">
+                    <h3 class="rb-card-title">Interview Preparation Tips</h3>
+                    <ul class="ra-bullet-list jd-list-top" id="ipPrepTipsList"></ul>
+                  </div>
+
+                  <div class="ra-cards-stack" id="ipQuestionBankList"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chat History View -->
+          <section class="view-panel" id="historyView" aria-label="Saved chat history">
+            <div class="page-container">
+              <div class="page-header-row">
+                <div>
+                  <h1 class="page-title">Chat History</h1>
+                  <p class="page-subtitle">
+                    Browse and resume saved job application conversations stored in SQLite.
+                  </p>
+                </div>
+                <button type="button" class="btn-primary" id="historyNewChatBtn">
+                  New Chat
+                </button>
+              </div>
+
+              <div class="history-toolbar">
+                <label for="historySearchInput" class="sr-only">Search chat sessions</label>
+                <input
+                  type="search"
+                  id="historySearchInput"
+                  class="search-input"
+                  placeholder="Filter sessions by title..."
+                />
+              </div>
+
+              <div class="history-table-wrap">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">ID</th>
+                      <th scope="col">Session Title</th>
+                      <th scope="col">Last Updated</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTableBody">
+                    <tr>
+                      <td colspan="4" class="history-empty-cell">Loading saved sessions...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- User Profile & Account View (Stage 10) -->
+          <section class="view-panel" id="profileView" aria-label="User profile and account security">
+            <div class="page-container">
+              <div class="page-header-row">
+                <div>
+                  <h1 class="page-title">Profile &amp; Account</h1>
+                  <p class="page-subtitle">
+                    Manage your personal career profile, account password, and active login sessions.
+                  </p>
+                </div>
+                <div class="profile-header-actions">
+                  <button type="button" class="btn-secondary" id="profileRefreshBtn">Refresh</button>
+                  <button type="button" class="btn-danger" id="profileLogoutBtn">Sign Out</button>
+                </div>
+              </div>
+
+              <div class="rb-banner hidden" id="profileStatusBanner" role="status">
+                <span id="profileStatusText"></span>
+                <button type="button" class="error-dismiss-btn" id="profileBannerDismissBtn">Dismiss</button>
+              </div>
+
+              <div class="profile-stats-grid" aria-label="Stored user data summary">
+                <div class="profile-stat-card">
+                  <span class="profile-stat-value tabular-nums" id="statConversations">0</span>
+                  <span class="profile-stat-label">Conversations</span>
+                </div>
+                <div class="profile-stat-card">
+                  <span class="profile-stat-value tabular-nums" id="statMessages">0</span>
+                  <span class="profile-stat-label">Chat Messages</span>
+                </div>
+                <div class="profile-stat-card">
+                  <span class="profile-stat-value tabular-nums" id="statResumes">0</span>
+                  <span class="profile-stat-label">Saved Resumes</span>
+                </div>
+                <div class="profile-stat-card">
+                  <span class="profile-stat-value tabular-nums" id="statCoverLetters">0</span>
+                  <span class="profile-stat-label">Cover Letters</span>
+                </div>
+                <div class="profile-stat-card">
+                  <span class="profile-stat-value tabular-nums" id="statAnalyses">0</span>
+                  <span class="profile-stat-label">Resume &amp; JD Reports</span>
+                </div>
+                <div class="profile-stat-card">
+                  <span class="profile-stat-value tabular-nums" id="statInterviews">0</span>
+                  <span class="profile-stat-label">Interview Packs</span>
+                </div>
+              </div>
+
+              <div class="profile-columns">
+                <form class="settings-card profile-form-card" id="userProfileForm">
+                  <h2 class="settings-card-title">Career Profile Information</h2>
+                  <p class="settings-card-desc">Your personal details remain isolated to your authenticated SQLite account.</p>
+
+                  <div class="rb-form-grid">
+                    <label class="rb-field">
+                      <span>Full Name *</span>
+                      <input type="text" id="pfFullName" maxlength="120" required />
+                    </label>
+                    <label class="rb-field">
+                      <span>Email Address</span>
+                      <input type="email" id="pfEmail" readonly class="profile-readonly-input" />
+                    </label>
+                    <label class="rb-field">
+                      <span>Career Headline</span>
+                      <input type="text" id="pfHeadline" maxlength="160" placeholder="e.g., BCA Final-Year Student | Python &amp; SQL" />
+                    </label>
+                    <label class="rb-field">
+                      <span>Target Role</span>
+                      <input type="text" id="pfTargetRole" maxlength="120" placeholder="e.g., Junior Software Developer" />
+                    </label>
+                    <label class="rb-field">
+                      <span>Phone</span>
+                      <input type="text" id="pfPhone" maxlength="40" placeholder="+91 98765 43210" />
+                    </label>
+                    <label class="rb-field">
+                      <span>Location</span>
+                      <input type="text" id="pfLocation" maxlength="120" placeholder="City, Country" />
+                    </label>
+                    <label class="rb-field">
+                      <span>Education / Degree</span>
+                      <input type="text" id="pfEducationLevel" maxlength="120" placeholder="e.g., Bachelor of Computer Applications (BCA)" />
+                    </label>
+                    <label class="rb-field">
+                      <span>University / College</span>
+                      <input type="text" id="pfUniversity" maxlength="160" placeholder="Institution name" />
+                    </label>
+                    <label class="rb-field">
+                      <span>Graduation Year</span>
+                      <input type="text" id="pfGraduationYear" maxlength="20" placeholder="e.g., 2027" />
+                    </label>
+                    <label class="rb-field">
+                      <span>LinkedIn URL</span>
+                      <input type="url" id="pfLinkedinUrl" maxlength="300" placeholder="https://linkedin.com/in/..." />
+                    </label>
+                    <label class="rb-field rb-span-2">
+                      <span>Portfolio / GitHub URL</span>
+                      <input type="url" id="pfPortfolioUrl" maxlength="300" placeholder="https://github.com/..." />
+                    </label>
+                    <label class="rb-field rb-span-2">
+                      <span>Skills Summary</span>
+                      <textarea id="pfSkillsSummary" rows="2" maxlength="1000" placeholder="Python, SQL, Flask, HTML/CSS, JavaScript..."></textarea>
+                    </label>
+                    <label class="rb-field rb-span-2">
+                      <span>Career Bio / Goals</span>
+                      <textarea id="pfBio" rows="3" maxlength="1500" placeholder="Short summary of your academic background and career objectives..."></textarea>
+                    </label>
+                  </div>
+
+                  <div class="profile-form-actions">
+                    <button type="submit" class="btn-primary" id="pfSaveBtn">Save Profile</button>
+                  </div>
+                </form>
+
+                <div class="profile-side-stack">
+                  <form class="settings-card profile-form-card" id="changePasswordForm">
+                    <h2 class="settings-card-title">Password Security</h2>
+                    <p class="settings-card-desc">Passwords are hashed with scrypt. Updating your password signs out other active sessions.</p>
+
+                    <label class="rb-field">
+                      <span>Current Password *</span>
+                      <input type="password" id="pwCurrentInput" autocomplete="current-password" required />
+                    </label>
+                    <label class="rb-field">
+                      <span>New Password *</span>
+                      <input type="password" id="pwNewInput" autocomplete="new-password" minlength="8" required placeholder="Min 8 chars with letter &amp; number" />
+                    </label>
+                    <label class="rb-field">
+                      <span>Confirm New Password *</span>
+                      <input type="password" id="pwConfirmInput" autocomplete="new-password" minlength="8" required />
+                    </label>
+
+                    <div class="profile-form-actions">
+                      <button type="submit" class="btn-primary" id="pwSaveBtn">Update Password</button>
+                    </div>
+                  </form>
+
+                  <div class="settings-card">
+                    <div class="settings-card-header">
+                      <div>
+                        <h2 class="settings-card-title">Active Sessions</h2>
+                        <p class="settings-card-desc">Sessions authenticated against your SQLite account.</p>
+                      </div>
+                      <button type="button" class="btn-secondary btn-compact" id="logoutAllOthersBtn">
+                        Sign Out Others
+                      </button>
+                    </div>
+
+                    <div class="history-table-wrap">
+                      <table class="history-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Device</th>
+                            <th scope="col">Signed In</th>
+                            <th scope="col">Last Active</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody id="authSessionsTableBody">
+                          <tr>
+                            <td colspan="5" class="history-empty-cell">Loading sessions...</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Settings View -->
+          <section class="view-panel" id="settingsView" aria-label="Application settings">
+            <div class="page-container">
+              <div class="section-header">
+                <h1 class="page-title">Settings</h1>
+                <p class="page-subtitle">
+                  Customize workspace appearance and inspect backend connectivity.
+                </p>
+              </div>
+
+              <div class="settings-grid">
+                <div class="settings-card">
+                  <h2 class="settings-card-title">Appearance</h2>
+                  <p class="settings-card-desc">Choose your preferred workspace theme and message density.</p>
+
+                  <div class="setting-row">
+                    <div>
+                      <span class="setting-label">Theme Mode</span>
+                      <span class="setting-hint">Applies across the sidebar, dashboard, and chat thread.</span>
+                    </div>
+                    <div class="segmented-control" role="group" aria-label="Theme selection">
+                      <button type="button" class="segment-btn active" data-theme-choice="light">Light</button>
+                      <button type="button" class="segment-btn" data-theme-choice="dark">Dark</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row">
+                    <div>
+                      <span class="setting-label">Compact Chat Spacing</span>
+                      <span class="setting-hint">Reduce vertical padding between message cards.</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="toggle-btn"
+                      id="compactToggleBtn"
+                      aria-pressed="false"
+                    >
+                      Off
+                    </button>
+                  </div>
+                </div>
+
+                <div class="settings-card">
+                  <div class="settings-card-header">
+                    <div>
+                      <h2 class="settings-card-title">System &amp; Backend Status</h2>
+                      <p class="settings-card-desc">Live diagnostics reported by the Flask API.</p>
+                    </div>
+                    <button type="button" class="btn-secondary btn-compact" id="settingsRefreshBtn">
+                      Refresh
+                    </button>
+                  </div>
+
+                  <dl class="status-list">
+                    <div class="status-list-row">
+                      <dt>Application</dt>
+                      <dd id="settingsAppName">JobNova AI</dd>
+                    </div>
+                    <div class="status-list-row">
+                      <dt>Backend Status</dt>
+                      <dd id="settingsBackendStatus" class="tabular-nums">Checking...</dd>
+                    </div>
+                    <div class="status-list-row">
+                      <dt>Database Engine</dt>
+                      <dd id="settingsDbStatus" class="tabular-nums">SQLite</dd>
+                    </div>
+                    <div class="status-list-row">
+                      <dt>Uploads Directory</dt>
+                      <dd id="settingsUploadsStatus">Checking...</dd>
+                    </div>
+                    <div class="status-list-row">
+                      <dt>AI Integration</dt>
+                      <dd id="settingsAiStatus">Checking...</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Stage 10 Authentication Gate -->
+    <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
+      <div class="auth-card">
+        <div class="auth-brand-header">
+          <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1D4ED8" />
+            <path d="M16 6.5L18.3 12.7L24.5 15L18.3 17.3L16 23.5L13.7 17.3L7.5 15L13.7 12.7L16 6.5Z" fill="#FFFFFF" />
+          </svg>
+          <div>
+            <h1 class="auth-title" id="authGateTitle">JobNova AI</h1>
+            <p class="auth-tagline">Your Future, Your Career, Your Success.</p>
+          </div>
+        </div>
+
+        <p class="auth-intro">
+          Sign in or create an account to save your conversations, resumes, cover letters, and interview practice securely.
+        </p>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" class="auth-tab-btn active" id="authTabLogin">
+            Sign In
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="auth-tab-btn" id="authTabRegister">
+            Create Account
+          </button>
+        </div>
+
+        <div class="auth-error-box hidden" id="authErrorBox" role="alert">
+          <span id="authErrorText"></span>
+        </div>
+
+        <form class="auth-form" id="authLoginForm">
+          <label class="rb-field">
+            <span>Email Address</span>
+            <input type="email" id="loginEmailInput" autocomplete="email" required placeholder="student@example.com" />
+          </label>
+          <label class="rb-field">
+            <span>Password</span>
+            <input type="password" id="loginPasswordInput" autocomplete="current-password" required placeholder="Enter your password" />
+          </label>
+          <button type="submit" class="btn-primary btn-full" id="loginSubmitBtn">Sign In</button>
+        </form>
+
+        <form class="auth-form hidden" id="authRegisterForm">
+          <label class="rb-field">
+            <span>Full Name *</span>
+            <input type="text" id="registerNameInput" autocomplete="name" required maxlength="120" placeholder="Alex Rivera" />
+          </label>
+          <label class="rb-field">
+            <span>Email Address *</span>
+            <input type="email" id="registerEmailInput" autocomplete="email" required maxlength="160" placeholder="alex@example.com" />
+          </label>
+          <label class="rb-field">
+            <span>Target Role (Optional)</span>
+            <input type="text" id="registerTargetRoleInput" maxlength="120" placeholder="e.g., Junior Software Developer" />
+          </label>
+          <label class="rb-field">
+            <span>Password * (min 8 chars, letters + numbers)</span>
+            <input type="password" id="registerPasswordInput" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Create a strong password" />
+          </label>
+          <label class="rb-field">
+            <span>Confirm Password *</span>
+            <input type="password" id="registerConfirmInput" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Re-enter your password" />
+          </label>
+          <button type="submit" class="btn-primary btn-full" id="registerSubmitBtn">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Accessible Confirmation Modal -->
+    <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-dialog">
+        <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+        <p class="modal-message" id="confirmModalMessage"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+          <button type="button" class="btn-danger" id="confirmProceedBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/auth.js" defer></script>
+    <script src="/resume-builder.js" defer></script>
+    <script src="/resume-analyzer.js" defer></script>
+    <script src="/cover-letter.js" defer></script>
+    <script src="/jd-analyzer.js" defer></script>
+    <script src="/interview-prep.js" defer></script>
+    <script src="/script.js" defer></script>
+  </body>
+</html>

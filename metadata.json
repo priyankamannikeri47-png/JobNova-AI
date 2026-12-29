@@ -1,0 +1,6 @@
+{
+  "name": "JobNova AI",
+  "description": "AI-powered job application helper chatbot foundation built with Flask, SQLite, HTML5, CSS3, and JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

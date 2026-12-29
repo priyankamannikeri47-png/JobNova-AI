@@ -1,0 +1,50 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+# Environment & Secrets
+.env*
+!.env.example
+!JobNova/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# SQLite Databases, Backups & WAL files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.bak
+backups/
+
+# User Uploads
+JobNova/uploads/*
+
+# Temporary Test & QA Artifacts
+.playwright-cli/
+stage15_screenshots/
+tmp/
+*.tmp
+
+# Python Virtual Environments & Bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Editor Folders
+.vscode/
+.idea/
